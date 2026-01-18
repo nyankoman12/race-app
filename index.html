@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>競馬 会場特性ビューア</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+  body{
+    font-family:system-ui;
+    background:#f2f4f7;
+    padding:12px;
+    margin:0;
+  }
+  .card{
+    background:#fff;
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:14px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  }
+  select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    font-size:18px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    box-sizing:border-box;
+  }
+  .badge{
+    display:inline-block;
+    padding:8px 12px;
+    border-radius:999px;
+    margin:6px 6px 0 0;
+    font-size:14px;
+  }
+  .good{background:#dcfce7}
+  .mid{background:#e0e7ff}
+  .bad{background:#fee2e2}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+  }
+  td,th{
+    border-bottom:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+    font-size:16px;
+  }
+
+  @media (max-width: 480px){
+    body{padding:10px;}
+    .card{padding:14px;}
+    select{font-size:16px;}
+    .badge{font-size:13px;padding:7px 10px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <select id="area">
+    <option>中央</option>
+    <option>地方</option>
+  </select>
+  <select id="venue"></select>
+</div>
+
+<div class="card">
+  <h3>🏟 会場特性</h3>
+  <div id="venueTrait"></div>
+</div>
+
+<div class="card">
+  <h3>🧱 有利枠</h3>
+  <table>
+    <tr><th>内</th><th>中</th><th>外</th></tr>
+    <tr id="frameRow"></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>🏃 脚質傾向</h3>
+  <div id="styleRow"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+<script>
+  // PWA：Service Worker登録
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
+
+</body>
+</html>
